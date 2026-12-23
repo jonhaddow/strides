@@ -21,7 +21,7 @@ Log each run (route, distance, time, climb and surface) and it's given a score a
 ```sh
 npm install
 npm run db:migrate:local
-npx wrangler d1 execute strides --local --command "INSERT INTO user (email, name) VALUES ('you@example.com', 'You')"
+npx wrangler d1 execute household --local --command "INSERT INTO strides_user (email, name) VALUES ('you@example.com', 'You')"
 cp .dev.vars.example .dev.vars
 npm run dev    # the login page has dev-only "Sign in as" buttons
 ```
