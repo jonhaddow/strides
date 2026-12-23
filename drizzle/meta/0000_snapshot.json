@@ -1,11 +1,11 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "f91535ab-ee59-473f-a343-dbb0d0c789bb",
+  "id": "609a7180-95d8-499d-83eb-5ee7d1a97142",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
-    "run": {
-      "name": "run",
+    "strides_run": {
+      "name": "strides_run",
       "columns": {
         "id": {
           "name": "id",
@@ -66,8 +66,8 @@
         }
       },
       "indexes": {
-        "run_day_idx": {
-          "name": "run_day_idx",
+        "strides_run_day_idx": {
+          "name": "strides_run_day_idx",
           "columns": [
             "day"
           ],
@@ -79,8 +79,8 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "session": {
-      "name": "session",
+    "strides_session": {
+      "name": "strides_session",
       "columns": {
         "id": {
           "name": "id",
@@ -105,8 +105,8 @@
         }
       },
       "indexes": {
-        "session_user_idx": {
-          "name": "session_user_idx",
+        "strides_session_user_idx": {
+          "name": "strides_session_user_idx",
           "columns": [
             "user_id"
           ],
@@ -114,10 +114,10 @@
         }
       },
       "foreignKeys": {
-        "session_user_id_user_id_fk": {
-          "name": "session_user_id_user_id_fk",
-          "tableFrom": "session",
-          "tableTo": "user",
+        "strides_session_user_id_strides_user_id_fk": {
+          "name": "strides_session_user_id_strides_user_id_fk",
+          "tableFrom": "strides_session",
+          "tableTo": "strides_user",
           "columnsFrom": [
             "user_id"
           ],
@@ -132,8 +132,8 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "user": {
-      "name": "user",
+    "strides_user": {
+      "name": "strides_user",
       "columns": {
         "id": {
           "name": "id",
@@ -158,8 +158,8 @@
         }
       },
       "indexes": {
-        "user_email_unique": {
-          "name": "user_email_unique",
+        "strides_user_email_unique": {
+          "name": "strides_user_email_unique",
           "columns": [
             "email"
           ],
