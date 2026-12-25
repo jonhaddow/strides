@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { addRun, knownRoutes, listRuns, parseRunForm } from '#lib/server/runs.ts';
+import { addRun, knownRoutes, parseRunForm } from '#lib/server/runs.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => ({
-	routes: knownRoutes(await listRuns(locals.db))
+	routes: await knownRoutes(locals.db)
 });
 
 export const actions: Actions = {

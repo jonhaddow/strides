@@ -1,4 +1,4 @@
-import { desc, eq } from 'drizzle-orm';
+import { desc, eq, sql } from 'drizzle-orm';
 import { isDay } from '../dates.ts';
 import { SURFACES, grade, pace, parseDuration, parseKm, score, type Surface } from '../runs.ts';
 import { run, type Run } from './db/schema.ts';
@@ -43,26 +43,41 @@ export const deleteRun = (db: DB, id: number) => db.delete(run).where(eq(run.id,
  * Routes run before, each with its latest distance, climb and surface, so
  * picking one fills the form in. Most-run first.
  */
-export function knownRoutes(runs: Run[]) {
-	const routes = new Map<
-		string,
-		{ route: string; km: string; climb: number; surface: Surface; count: number }
-	>();
-	// Newest first, so the first seen is the latest.
-	for (const r of runs) {
-		const key = r.route.trim();
-		const seen = routes.get(key);
-		if (seen) seen.count++;
-		else
-			routes.set(key, {
-				route: key,
-				km: (r.metres / 1000).toFixed(2),
-				climb: r.climb,
-				surface: r.surface,
-				count: 1
-			});
-	}
-	return [...routes.values()].sort((a, b) => b.count - a.count || a.route.localeCompare(b.route));
+export async function knownRoutes(db: DB) {
+	const ranked = db
+		.select({
+			route: sql<string>`trim(${run.route})`.as('route'),
+			metres: run.metres,
+			climb: run.climb,
+			surface: run.surface,
+			count: sql<number>`count(*) over (partition by trim(${run.route}))`.as('count'),
+			rn: sql<number>`row_number() over (partition by trim(${run.route}) order by ${run.day} desc, ${run.id} desc)`.as(
+				'rn'
+			)
+		})
+		.from(run)
+		.as('ranked');
+
+	const rows = await db
+		.select({
+			route: ranked.route,
+			metres: ranked.metres,
+			climb: ranked.climb,
+			surface: ranked.surface,
+			count: ranked.count
+		})
+		.from(ranked)
+		.where(eq(ranked.rn, 1));
+
+	return rows
+		.map((r) => ({
+			route: r.route,
+			km: (r.metres / 1000).toFixed(2),
+			climb: r.climb,
+			surface: r.surface,
+			count: r.count
+		}))
+		.sort((a, b) => b.count - a.count || a.route.localeCompare(b.route));
 }
 
 export type FormValues = Record<'day' | 'route' | 'km' | 'time' | 'climb' | 'surface', string>;

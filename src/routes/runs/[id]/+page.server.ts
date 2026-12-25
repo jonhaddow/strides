@@ -1,13 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { formatDuration } from '#lib/runs.ts';
-import {
-	deleteRun,
-	getRun,
-	knownRoutes,
-	listRuns,
-	parseRunForm,
-	updateRun
-} from '#lib/server/runs.ts';
+import { deleteRun, getRun, knownRoutes, parseRunForm, updateRun } from '#lib/server/runs.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 function runId(param: string) {
@@ -29,7 +22,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 			climb: String(run.climb),
 			surface: run.surface
 		},
-		routes: knownRoutes(await listRuns(locals.db)),
+		routes: await knownRoutes(locals.db),
 		saved: url.searchParams.has('saved')
 	};
 };
