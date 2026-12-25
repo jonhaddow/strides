@@ -103,8 +103,19 @@ describe('summaries', () => {
 		{ ...base, id: 1, createdAt: '', day: '2026-09-20', route: 'Valley', metres: 8000, climb: 100 }
 	];
 
-	it('remembers routes with their latest details, most-run first', () => {
-		expect(knownRoutes(runs)).toEqual([
+	it('remembers routes with their latest details, most-run first', async () => {
+		const db = await testDb();
+		await addRun(db, { ...base, day: '2026-09-20', route: 'Valley', metres: 8000, climb: 100 });
+		await addRun(db, base);
+		await addRun(db, {
+			...base,
+			day: '2026-10-05',
+			route: ' Valley ',
+			metres: 8300,
+			climb: 119,
+			surface: 'Mixed'
+		});
+		expect(await knownRoutes(db)).toEqual([
 			{ route: 'Valley', km: '8.30', climb: 119, surface: 'Mixed', count: 2 },
 			{ route: 'Rainbow Valley', km: '3.65', climb: 89, surface: 'Technical', count: 1 }
 		]);

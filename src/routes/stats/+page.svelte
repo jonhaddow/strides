@@ -1,3 +1,7 @@
+<script module lang="ts">
+	const whole = new Intl.NumberFormat('en-GB');
+</script>
+
 <script lang="ts">
 	import { formatDay, formatMonth } from '#lib/dates.ts';
 	import { formatKm, formatPace } from '#lib/runs.ts';
@@ -47,7 +51,7 @@
 		</div>
 		<div>
 			<dt>Climbed (m)</dt>
-			<dd>{data.total.climb.toLocaleString('en-GB')}</dd>
+			<dd>{whole.format(data.total.climb)}</dd>
 		</div>
 		<div>
 			<dt>Hours</dt>
